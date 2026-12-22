@@ -435,14 +435,22 @@ namespace SukuKataCeria
             }
 
             var serialized = new SerializedObject(settings);
+            var reqProp = serialized.FindProperty("m_Requirement");
+            if (reqProp != null && reqProp.intValue == 0)
+            {
+                // Set Requirement to Optional (1) so app doesn't force Google Play Services for AR on unsupported devices.
+                reqProp.intValue = 1;
+            }
+
             var depthProp = serialized.FindProperty("m_Depth");
             if (depthProp != null && depthProp.intValue == 0)
             {
                 // Set Depth to Optional (1) so devices without Depth API can still open AR camera.
                 depthProp.intValue = 1;
-                serialized.ApplyModifiedPropertiesWithoutUndo();
-                EditorUtility.SetDirty(settings);
             }
+
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(settings);
         }
 
         static void SetObjectReference(

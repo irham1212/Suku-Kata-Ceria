@@ -106,6 +106,8 @@ namespace SukuKataCeria
             }
 
             arReady = true;
+            ARSession.stateChanged += OnArSessionStateChanged;
+
             if (arSession != null)
             {
                 arSession.enabled = true;
@@ -122,6 +124,31 @@ namespace SukuKataCeria
             }
 
             scanScreen?.SetCameraActive(true);
+        }
+
+        void OnDestroy()
+        {
+            ARSession.stateChanged -= OnArSessionStateChanged;
+        }
+
+        void OnArSessionStateChanged(ARSessionStateChangedEventArgs args)
+        {
+            if (args.state == ARSessionState.Unsupported)
+            {
+                scanScreen?.SetCameraStatus(
+                    "HP ini belum mendukung ARCore untuk pindai kartu.",
+                    true);
+            }
+            else if (args.state == ARSessionState.NeedsInstall)
+            {
+                scanScreen?.SetCameraStatus(
+                    "Update 'Layanan Google Play untuk AR' di Play Store.",
+                    true);
+            }
+            else if (args.state == ARSessionState.SessionTracking)
+            {
+                scanScreen?.SetCameraActive(true);
+            }
         }
 
         void OnChanged(ARTrackablesChangedEventArgs<ARTrackedImage> args)

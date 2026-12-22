@@ -90,7 +90,7 @@ namespace SukuKataCeria
             PlayerSettings.Android.targetArchitectures =
                 AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion =
-                AndroidSdkVersions.AndroidApiLevel24;
+                AndroidSdkVersions.AndroidApiLevel29;
         }
 
         static string BuildScene(
