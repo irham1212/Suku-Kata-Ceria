@@ -251,8 +251,8 @@ namespace SukuKataCeria
         {
             var arSessionType = FindType(
                 "UnityEngine.XR.ARFoundation.ARSession");
-            var xrOriginType = FindType(
-                "UnityEngine.XR.ARFoundation.XROrigin");
+            var xrOriginType = FindType("Unity.XR.CoreUtils.XROrigin")
+                ?? FindType("UnityEngine.XR.ARFoundation.XROrigin");
             var trackedManagerType = FindType(
                 "UnityEngine.XR.ARFoundation.ARTrackedImageManager");
 
