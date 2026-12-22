@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 4ff2f2f58db9a6d45ad71218c14e2a3e
+  - enabled: 1
+    path: Assets/Scenes/LevelMap.unity
+    guid: d594270df3dc41b48bcca95abe517f56
+  - enabled: 1
+    path: Assets/Scenes/ArScan.unity
+    guid: 966c4948ee7a3d3418270c0c65835b0b
+  - enabled: 1
+    path: Assets/Scenes/Quiz.unity
+    guid: c03dcdfe42ba41a4c9351c1e0d432034
+  - enabled: 1
+    path: Assets/Scenes/WordBuilder.unity
+    guid: acd9be45e7255544d9c4d605c17aa6ed
+  - enabled: 1
+    path: Assets/Scenes/Result.unity
+    guid: 9765ef8c36b22f64c891909597ac99ba
+  m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: da324642f868e094180df5b33021422d, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 7da9f901fa80905448d4a5ddd27f05f9, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 4321854ed73d71f44bb8cf4d2c9cc5ae, type: 2}
+  m_UseUCBPForAssetBundles: 0
