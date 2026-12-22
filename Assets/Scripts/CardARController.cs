@@ -133,17 +133,20 @@ namespace SukuKataCeria
 
         void OnArSessionStateChanged(ARSessionStateChangedEventArgs args)
         {
-            if (args.state == ARSessionState.Unsupported)
+            if (args.state == ARSessionState.Unsupported ||
+                args.state == ARSessionState.NeedsInstall)
             {
-                scanScreen?.SetCameraStatus(
-                    "HP ini belum mendukung ARCore untuk pindai kartu.",
-                    true);
-            }
-            else if (args.state == ARSessionState.NeedsInstall)
-            {
-                scanScreen?.SetCameraStatus(
-                    "Update 'Layanan Google Play untuk AR' di Play Store.",
-                    true);
+                if (arSession != null)
+                {
+                    arSession.enabled = false;
+                }
+
+                if (manager != null)
+                {
+                    manager.enabled = false;
+                }
+
+                scanScreen?.EnableFallbackCameraMode();
             }
             else if (args.state == ARSessionState.SessionTracking)
             {
